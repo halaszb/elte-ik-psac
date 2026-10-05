@@ -1,1 +1,2 @@
-A tárgy neve: Progresszív szoftverarchitektúrák a felhőben
+= Progresszív szoftverarchitektúrák a felhőben
+* A tárgyról információk
