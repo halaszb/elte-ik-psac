@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tenisznapló – Versenyeredmény</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 40px 18px;
+      font-family: system-ui, sans-serif;
+      background: #eef3ed; color: #173b2c;
+      line-height: 1.6;
+    }
+    main { max-width: 940px; margin: auto; }
+    header {
+      padding: 32px; border-radius: 22px;
+      background: #173b2c; color: white;
+    }
+    h1 { margin: 8px 0; font-size: clamp(30px, 6vw, 48px); }
+    h2 { margin-top: 0; }
+    .label { color: #d4ed82; letter-spacing: 2px; font-size: 13px; }
+    .podium {
+      display: inline-block; margin-top: 12px;
+      padding: 10px 18px; border-radius: 12px;
+      background: #efd3b0; color: #51361c;
+      font-size: 24px; font-weight: 800;
+    }
+    .card {
+      margin-top: 22px; padding: 26px;
+      background: white; border-radius: 20px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      padding: 13px 10px; text-align: left;
+      border-bottom: 1px solid #e5ebe4;
+    }
+    th { color: #526659; font-size: 13px; }
+    .highlight { background: #fff1df; font-weight: 700; }
+    .note, footer { color: #526659; font-size: 14px; }
+    footer { margin: 24px 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="label">TENISZNAPLÓ · VERSENYBESZÁMOLÓ</span>
+      <h1>Egy hétvége a pályán</h1>
+      <p>Budapest · 2026. október 11.</p>
+      <p>Csoporton belüli körmérkőzések, majd helyosztók.</p>
+      <div class="podium">Halász Béla · 3. hely</div>
+    </header>
+
+    <section class="card" aria-labelledby="matches-title">
+      <h2 id="matches-title">Mérkőzéseim</h2>
+      <p>A párosítások és eredmények a kapott eredményközlés sorrendjében.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Szakasz</th>
+              <th scope="col">Párosítás</th>
+              <th scope="col">Közölt eredmény</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1. csoport</td><td>Mittele Sándor – Halász Béla</td><td>jn</td></tr>
+            <tr><td>1. csoport</td><td>Pirityi Ákos – Halász Béla</td><td>6/4</td></tr>
+            <tr><td>1. csoport</td><td>Kalanyos Ferenc – Halász Béla</td><td>6/1</td></tr>
+            <tr><td>Csoportkör után</td><td>Németh Márk – Halász Béla</td><td>6/1</td></tr>
+            <tr><td>Csoportkör után</td><td>Weber György – Halász Béla</td><td>6/2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Az eredmények az eredeti párosításokhoz tartoznak.
+        A „jn” jelölést a forrás szerint közöljük.
+        A helyezéseket a közölt végeredmény alapján tüntetjük fel.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="ranking-title">
+      <h2 id="ranking-title">Közölt végeredmény</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Helyezés</th>
+              <th scope="col">Játékos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1.</td><td>Németh Márk</td></tr>
+            <tr><td>2.</td><td>Weber György</td></tr>
+            <tr class="highlight"><td>3.</td><td>Halász Béla</td></tr>
+            <tr><td>4.</td><td>Hegedűs Kata</td></tr>
+            <tr><td>5.</td><td>Prityi Ákos</td></tr>
+            <tr><td>6.</td><td>Lipusz Judit</td></tr>
+            <tr><td>7.</td><td>Magyari Ildi</td></tr>
+            <tr><td>8.</td><td>Szabó Tamás</td></tr>
+            <tr><td>9.</td><td>Kalányos Ferenc</td></tr>
+            <tr><td>10–11.</td><td>Tömpe Kriszti, Rohr Patrik</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        A játékosnevek írásmódja a kapott mérkőzéslistában és
+        helyezési listában helyenként eltér; ezeket a közlés szerint hagytuk meg.
+      </p>
+    </section>
+
+    <footer>
+      Forrás: Rakonczai Sándor eredményközlése · Budapest, 2026. október 11.
+      <br>Saját Docker-projekt · Tenisznapló 1.1
+    </footer>
+  </main>
+</body>
+</html>

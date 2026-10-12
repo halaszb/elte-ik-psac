@@ -1,2 +1,13 @@
 = Progresszív szoftverarchitektúrák a felhőben
 * A tárgyról információk
+
+== Feladatok
+
+=== Saját Docker-projekt: Tenisznapló
+
+A 2026. október 11-i teniszverseny eredményeit bemutató statikus weboldal,
+saját Docker-image-be csomagolva.
+
+* link:tenisznaplo/README.adoc[Projektleírás és futtatási útmutató]
+* link:tenisznaplo/Dockerfile[Dockerfile]
+* link:tenisznaplo/recordings/tenisznaplo.cast[Asciinema-felvétel]

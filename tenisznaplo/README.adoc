@@ -1,0 +1,184 @@
+= Tenisznapló
+Halász Béla
+:toc:
+:toc-title: Tartalomjegyzék
+:sectnums:
+
+== A projekt célja
+
+A Tenisznapló egy Nginx webszerverrel kiszolgált statikus weboldal,
+amely a 2026. október 11-i budapesti teniszversenyen elért
+harmadik helyemet, a mérkőzéseimet és a közölt helyezési listát mutatja be.
+
+A Docker-gyakorlat célja:
+
+* Saját Dockerfile létrehozása.
+* Saját Docker-image építése.
+* Konténer indítása az image-ből.
+* A weboldal elérhetővé tétele portpublikálással.
+
+Az oldal nem használ adatbázist; az eredmények az index.html fájlban szerepelnek.
+Az adatok forrása Rakonczai Sándor 2026. október 11-i eredményközlése.
+
+== Előfeltételek
+
+* Telepített és elindított Docker Desktop.
+* Terminál a parancsok végrehajtásához.
+* Internetkapcsolat az alap-image első letöltéséhez.
+* Asciinema a felvétel visszajátszásához.
+
+A parancsokat a projekt gyökérkönyvtárából kell végrehajtani.
+
+== A projekt fájljai
+
+[source,text]
+----
+tenisznaplo/
+├── index.html
+├── Dockerfile
+├── .dockerignore
+├── README.adoc
+└── recordings/
+    └── tenisznaplo.cast
+----
+
+* `index.html`: a teniszes weboldal tartalma és megjelenése.
+* `Dockerfile`: az image elkészítésének leírása.
+* `.dockerignore`: kizárja az építéshez nem szükséges fájlokat.
+* `README.adoc`: a projekt dokumentációja.
+* `recordings/tenisznaplo.cast`: a munkamenet asciinema-felvétele.
+
+== Dockerfile
+
+[source,dockerfile]
+----
+FROM nginx:stable-alpine
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+----
+
+* `FROM`: meghatározza az alap-image-et.
+* `COPY`: a saját HTML-oldalt bemásolja az Nginx által kiszolgált könyvtárba.
+* `EXPOSE 80`: jelzi a konténer által használt HTTP-portot.
+
+Az Nginx indítási beállításait az alap-image biztosítja.
+Az EXPOSE önmagában nem publikálja a portot a gazdagépen.
+
+== Az image építése
+
+[source,bash]
+----
+docker build -t tenisznaplo:1.1 .
+----
+
+A `-t` az image nevét és címkéjét adja meg.
+A pont az aktuális könyvtárat jelöli építési környezetként.
+
+Az image ellenőrzése:
+
+[source,bash]
+----
+docker image ls tenisznaplo
+----
+
+== Konténer indítása és portpublikálás
+
+Az első indítás:
+
+[source,bash]
+----
+docker run -d --name tenisznaplo-web1 -p 127.0.0.1:8082:80 tenisznaplo:1.1
+----
+
+* `-d`: futtatás a háttérben.
+* `--name`: a konténer neve.
+* `-p 127.0.0.1:8082:80`: a Mac helyi 8082-es portját a konténer 80-as portjához kapcsolja.
+* `tenisznaplo:1.1`: a futtatandó image.
+
+A weboldal címe: http://localhost:8082
+
+A fenti run parancs új konténert hoz létre.
+Ha már létezik tenisznaplo-web1 nevű konténer, nem kell újra kiadni.
+
+== A működés ellenőrzése
+
+[source,bash]
+----
+docker ps --filter name=tenisznaplo-web1
+docker port tenisznaplo-web1
+docker inspect --format '{{.Config.Image}}' tenisznaplo-web1
+curl -I http://localhost:8082
+curl -fsS http://localhost:8082
+----
+
+Elvárt eredmények:
+
+* A konténer állapota `Up`.
+* A publikált port: `80/tcp -> 127.0.0.1:8082`.
+* A használt image: `tenisznaplo:1.1`.
+* A HTTP-válasz: `200 OK`.
+* A lekért HTML tartalmazza a versenyadatokat.
+
+== Leállítás és későbbi indítás
+
+Leállítás:
+
+[source,bash]
+----
+docker stop tenisznaplo-web1
+----
+
+A meglévő, leállított konténer indítása:
+
+[source,bash]
+----
+docker start tenisznaplo-web1
+----
+
+A meglévő konténer újraindítása:
+
+[source,bash]
+----
+docker restart tenisznaplo-web1
+----
+
+== Az alkalmazás frissítése
+
+Az index.html módosítása után új image-et kell építeni,
+mert a COPY az építéskor másolja be a fájlt.
+
+Példa egy következő, 1.2-es verzió kiadására:
+
+[source,bash]
+----
+docker build -t tenisznaplo:1.2 .
+docker stop tenisznaplo-web1
+docker rm tenisznaplo-web1
+docker run -d --name tenisznaplo-web1 -p 127.0.0.1:8082:80 tenisznaplo:1.2
+----
+
+A régi konténer törlése nem törli a projekt helyi fájljait.
+A docker restart önmagában nem cseréli le a konténer image-ét.
+
+== Asciinema-felvétel
+
+A felvétel fájlja: link:recordings/tenisznaplo.cast[tenisznaplo.cast]
+
+Visszajátszás a projekt könyvtárából:
+
+[source,bash]
+----
+asciinema play recordings/tenisznaplo.cast
+----
+
+Az asciinema a terminálban megjelenő szöveget és annak időzítését rögzíti.
+A böngészőben megjelenő oldal nem része a felvételnek,
+ezért a HTTP-válasz és a HTML ellenőrzése curl paranccsal is történik.
+
+== Fő tanulságok
+
+* A Dockerfile az image felépítésének leírása.
+* A build elkészíti az image-et.
+* A run új konténert hoz létre és indít.
+* Az EXPOSE jelzi a portot; a -p publikálja azt.
+* A COPY használatával beépített tartalom frissítéséhez új build és új konténer szükséges.
