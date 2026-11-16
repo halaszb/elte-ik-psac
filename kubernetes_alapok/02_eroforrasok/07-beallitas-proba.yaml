@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: beallitas-proba
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: beallitas-proba
+  template:
+    metadata:
+      labels:
+        app: beallitas-proba
+    spec:
+      containers:
+        - name: proba
+          image: busybox:1.37
+          command:
+            - sh
+            - -c
+            - 'while true; do sleep 3600; done'
+          envFrom:
+            - configMapRef:
+                name: tenisz-beallitasok
+          env:
+            - name: DEMO_JELSZO
+              valueFrom:
+                secretKeyRef:
+                  name: tenisz-demo-titok
+                  key: DEMO_JELSZO

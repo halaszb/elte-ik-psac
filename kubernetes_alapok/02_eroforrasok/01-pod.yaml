@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: proba-pod
+spec:
+  containers:
+    - name: web
+      image: nginx:stable-alpine
+      ports:
+        - containerPort: 80

@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tenisz-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tenisz-web
+  template:
+    metadata:
+      labels:
+        app: tenisz-web
+    spec:
+      containers:
+        - name: web
+          image: nginx:stable-alpine
+          ports:
+            - containerPort: 80

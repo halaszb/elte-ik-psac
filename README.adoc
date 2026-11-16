@@ -11,3 +11,19 @@ saját Docker-image-be csomagolva.
 * link:tenisznaplo/README.adoc[Projektleírás és futtatási útmutató]
 * link:tenisznaplo/Dockerfile[Dockerfile]
 * link:tenisznaplo/recordings/tenisznaplo.cast[Asciinema-felvétel]
+
+== Helyi tanúsítványhiba javítása
+
+A Metrics Server Podja Running állapotban volt, de nem vált Ready állapotúvá.
+A napló szerint a kubelet tanúsítványa nem tartalmazta a kapcsolatban
+használt IP-címet az IP SAN mezőben.
+
+A Docker Desktop tanulókörnyezetben a --kubelet-insecure-tls kapcsolót
+adtuk hozzá a metrics-server-local-patch.json javítófájllal.
+Ez kikapcsolja a kubelet tanúsítványának ellenőrzését,
+ezért csak helyi tesztkörnyezethez használjuk.
+
+== Kubernetes-gyakorlatok
+
+link:kubernetes_alapok/README.adoc[Feladatok, rövid leírás és asciinema-felvételek]
+

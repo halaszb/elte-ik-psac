@@ -1,0 +1,54 @@
+= Kubernetes-gyakorlatok
+
+Helyi Docker Desktop Kubernetes-környezetben végzett feladatok.
+A Kubernetes-erőforrások gyakorlónévtere `anyag2`, a WordPress rendszeré `tenisz-blog`.
+
+== Elvégzett feladatok
+
+* Kubernetes és k9s: a klaszter és az erőforrások megtekintése.
+* Pod, Deployment/skálázás, DaemonSet, StatefulSet, ConfigMap és Secret kipróbálása.
+* Kubernetes Dashboard telepítése, helyi port-forward és tokenes, megtekintői hozzáférés.
+* Metrics Server 0.8.1 telepítése Kubernetes 1.32.2-höz; CPU- és memóriaadatok lekérése.
+* Saját Helm-chart: MySQL StatefulSet és WordPress Deployment, külön tartós tárhelyekkel.
+* Pod-törlési próba: a vezérlők új Podokat hoztak létre, a PVC-k és a WordPress bejegyzése megmaradtak. Ez rövid kieséssel járó helyreállás, nem magas rendelkezésre állás vagy biztonsági mentés.
+
+== Fájlok és bemutatók
+
+[cols="1,2,2",options="header"]
+|===
+|Téma |Forrás |Felvétel
+|Kubernetes, k9s |— |link:recordings/01_kubernetes_k9s.cast[01 – Kubernetes és k9s]
+|Erőforrások |link:02_eroforrasok/[YAML-fájlok] |link:02_eroforrasok/recordings/02_eroforrasok.cast[02 – Erőforrások]
+|Dashboard |link:03_dashboard/dashboard-viewer.yaml[ServiceAccount és RBAC] |link:03_dashboard/recordings/03_dashboard.cast[03 – Dashboard]
+|Metrics Server |link:04_metrics_server/[Telepítési YAML és helyi javítás] |link:04_metrics_server/recordings/04_metrics_server.cast[04 – Metrics Server]
+|Helm, WordPress, MySQL |link:05_helm_wordpress/tenisz_chart/[Chart] és link:05_helm_wordpress/wordpress-enabled.yaml[beállítások] |link:05_helm_wordpress/recordings/05_helm_wordpress.cast[05 – Helm]
+|Pod-törlés utáni helyreállás |WordPress és MySQL, `tenisz-blog` névtér |link:recordings/06_pod_torles.cast[06 – Pod-törlés]
+|===
+
+Felvétel visszajátszása ebből a könyvtárból:
+
+[source,bash]
+----
+asciinema play -i 1 recordings/06_pod_torles.cast
+----
+
+== WordPress elérése és ellenőrzés
+
+A már telepített rendszerhez, futó Docker Desktop és Kubernetes mellett:
+
+[source,bash]
+----
+kubectl config use-context docker-desktop
+helm list -n tenisz-blog
+kubectl get pods,pvc -n tenisz-blog
+kubectl port-forward -n tenisz-blog svc/tenisz-blog-wordpress 8085:80 --address 127.0.0.1
+----
+
+A port-forward futása közben az oldal címe: http://localhost:8085.
+Friss telepítés előtt a chart által hivatkozott `blog-db` Secretet külön kell létrehozni a `tenisz-blog` névtérben, `root-password` és `wordpress-password` kulcsokkal.
+Valódi jelszó és belépési token nem része a repónak; az erőforrásgyakorlat Secretje kizárólag kitalált példaértéket tartalmaz.
+
+== Környezeti megjegyzések
+
+A Metrics Server helyi kubelet-tanúsítványhibáját a link:04_metrics_server/metrics-server-local-patch.json[javítófájl] kezeli a `--kubelet-insecure-tls` kapcsolóval. Ez csak a helyi tanulókörnyezet megoldása.
+Az eredeti Kubernetes Dashboard projekt archivált; itt a tantárgyi feladat részeként szerepel.

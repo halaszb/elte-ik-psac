@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: node-jelzo
+spec:
+  selector:
+    matchLabels:
+      app: node-jelzo
+  template:
+    metadata:
+      labels:
+        app: node-jelzo
+    spec:
+      containers:
+        - name: jelzo
+          image: busybox:1.37
+          command:
+            - sh
+            - -c
+            - 'while true; do echo "Futok ezen a node-on: $NODE_NAME"; sleep 30; done'
+          env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
