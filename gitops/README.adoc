@@ -1,0 +1,54 @@
+= Kubernetes GitOps – Flux CD
+
+== Elvégzett feladatok
+
+* Flux CD telepítése és összekapcsolása egy GitHub-repóval.
+* WordPress és MySQL telepítése saját Helm chartból.
+* n8n telepítése saját Helm chartból.
+* Prometheus és Grafana telepítése a kube-prometheus-stack chartból.
+* Grafana elérése port-forwarddal, Kubernetes-metrikák megtekintése.
+
+Mindhárom alkalmazástelepítést Gitben tárolt HelmRelease vezérli.
+A Flux figyeli a repót, és alkalmazza a kívánt állapotot a klaszterben.
+
+== Konfiguráció
+
+https://github.com/halaszb/elte-ik-psac-gitops[GitOps-repó: chartok és Kubernetes YAML-fájlok]
+
+A klaszter konfigurációja a `clusters/docker-desktop`,
+a saját chartok a `charts` mappában találhatók.
+
+Környezet: Docker Desktop, Kubernetes 1.32.2, Flux 2.6.4.
+A jelszavak Kubernetes Secretekben vannak; nem kerültek Gitbe.
+Új klaszteren ezeket külön létre kell hozni.
+Az alkalmazásadatokat PVC-k tárolják; a Git-repó nem adatmentés.
+
+== Hibajavítás
+
+Docker Desktop alatt a node-exporter nem indult a gyökérfájlrendszer
+csatolási beállítása miatt. A HelmRelease-ben a
+`prometheus-node-exporter.hostRootFsMount.mountPropagation` értékét
+`None`-ra állítottam, majd Git push után a Flux alkalmazta a módosítást.
+
+== Ellenőrzés és elérés
+
+[source,bash]
+----
+flux get helmreleases -A
+kubectl -n monitoring get pods
+kubectl -n monitoring port-forward --address 127.0.0.1 svc/monitoring-grafana 3000:80
+----
+
+Grafana: http://localhost:3000, felhasználónév: `admin`.
+A jelszó a `monitoring` namespace `grafana-admin` Secretjében található.
+
+== Bemutatófelvétel
+
+link:recordings/01_flux_bootsrap.cast[Terminálfelvétel]
+
+Visszajátszás a tantárgyi repó gyökeréből, rövidített várakozással:
+
+[source,bash]
+----
+asciinema play -i 1 gitops/recordings/01_flux_bootsrap.cast
+----

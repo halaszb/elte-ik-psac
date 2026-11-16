@@ -27,3 +27,7 @@ ezért csak helyi tesztkörnyezethez használjuk.
 
 link:kubernetes_alapok/README.adoc[Feladatok, rövid leírás és asciinema-felvételek]
 
+
+== Kubernetes GitOps
+
+link:gitops/README.adoc[Flux CD, WordPress, n8n és Prometheus–Grafana gyakorlat]
